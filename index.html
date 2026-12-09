@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مواقيت الصلاة</title>
+<meta name="description" content="مواقيت الصلاة والقبلة والتاريخ الهجري، بدون إنترنت">
+<meta name="theme-color" content="#07211d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="الصلوات">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg"></div>
+
+<main id="app">
+
+  <section id="view-home" class="view active">
+    <header class="topbar">
+      <button id="city-btn" class="city-chip" type="button" aria-label="تغيير المدينة">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        <span id="city-label">الإسكندرية</span>
+        <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <div class="date-block">
+        <div id="hijri" class="hijri">—</div>
+        <div id="greg" class="greg">—</div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-label">الصلاة القادمة <span id="next-day-note"></span></div>
+      <div class="hero-name" id="next-name">—</div>
+      <div class="countdown" id="countdown">--:--</div>
+      <div class="hero-foot"><span id="next-time">—</span></div>
+      <div class="progress"><div id="progress-fill"></div></div>
+    </section>
+
+    <div class="card times-card">
+      <div id="times" class="times"></div>
+    </div>
+
+    <p class="note" id="method-note">—</p>
+    <p class="note small">الحساب فلكي على الجهاز، بدون إنترنت. لو التقويم الهجري مختلف يوم، فده اختلاف رؤية.</p>
+  </section>
+
+  <section id="view-qibla" class="view">
+    <h1 class="page-title">القبلة</h1>
+    <p class="page-sub"><span id="qibla-city">—</span> <span class="dot"></span> المسافة للكعبة <span id="qibla-km">—</span></p>
+
+    <div class="compass-wrap">
+      <div class="compass">
+        <div class="compass-face">
+          <div class="tick-wrap tick-n"><i class="tick"></i></div><div class="tick-wrap tick-e"><i class="tick"></i></div>
+          <div class="tick-wrap tick-s"><i class="tick"></i></div><div class="tick-wrap tick-w"><i class="tick"></i></div>
+          <div class="compass-rings" id="compass-rings">
+            <span class="clabel card-n">شمال</span>
+            <span class="clabel card-e">شرق</span>
+            <span class="clabel card-s">جنوب</span>
+            <span class="clabel card-w">غرب</span>
+          </div>
+          <svg class="qibla-needle" id="qibla-needle" viewBox="0 0 100 100" aria-hidden="true">
+            <polygon points="46.4,50 53.6,50 50,15" fill="#d8b46a" />
+            <polygon points="47.6,50 52.4,50 50,82" fill="rgba(216,180,106,.30)" />
+            <circle cx="50" cy="50" r="3.2" fill="#f0d9a4" />
+          </svg>
+          <div class="compass-hub"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qibla-figure"><span id="qibla-deg">—</span><small>من الشمال</small></div>
+    <p class="compass-state" id="compass-state">البوصلة متوقفة</p>
+    <button class="btn" id="compass-btn" type="button">تشغيل البوصلة</button>
+    <p class="note">البوصلة بتشتغل بعد إذن الجهاز. بعد كده لف الموبايل لحد ما السهم الذهبي يبقى في النص.</p>
+  </section>
+
+  <section id="view-settings" class="view">
+    <h1 class="page-title">الإعدادات</h1>
+
+    <div class="card group">
+      <label class="field">
+        <span class="field-label">المدينة</span>
+        <select id="city-select"></select>
+      </label>
+      <button class="btn ghost" id="loc-btn" type="button">استخدم موقعي مرة واحدة</button>
+    </div>
+
+    <div class="card group">
+      <label class="field">
+        <span class="field-label">طريقة الحساب</span>
+        <select id="method-select">
+          <option value="egypt">الهيئة المصرية العامة للمساحة</option>
+          <option value="mwl">رابطة العالم الإسلامي</option>
+          <option value="umm">أم القرى (مكة المكرمة)</option>
+          <option value="karachi">جامعة العلوم الإسلامية بكراتشي</option>
+          <option value="isna">الجمعية الإسلامية لأمريكا الشمالية</option>
+        </select>
+      </label>
+      <p class="field-hint" id="method-detail">—</p>
+      <label class="field">
+        <span class="field-label">مذهب العصر</span>
+        <select id="asr-select">
+          <option value="shafi">الشافعي (الجمهور)</option>
+          <option value="hanafi">الحنفي</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="card group">
+      <div class="switch-row">
+        <span class="field-label" style="margin:0">تنبيه وقت كل صلاة</span>
+        <label class="switch-wrap">
+          <input type="checkbox" id="notify-toggle">
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </div>
+      <p class="field-hint" id="notify-note">—</p>
+    </div>
+
+    <div class="card group">
+      <button class="btn ghost" id="ics-btn" type="button">إضافة المواقيت للتقويم (٣٠ يوم)</button>
+      <p class="field-hint">للآيفون والمتصفح: ملف تقويم فيه إشعار لكل صلاة، بيشتغل بدون إنترنت.</p>
+    </div>
+
+    <p class="note small">التطبيق بيحسب المواقيت على الجهاز من إحداثيات المدينة، مش بيبعت ولا بيجيب أي بيانات.</p>
+  </section>
+</main>
+
+<nav class="nav">
+  <button class="nav-item active" data-view="home" type="button">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <span>المواقيت</span>
+  </button>
+  <button class="nav-item" data-view="qibla" type="button">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <span>القبلة</span>
+  </button>
+  <button class="nav-item" data-view="settings" type="button">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span>الإعدادات</span>
+  </button>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
