@@ -1,5 +1,5 @@
 /* تخزين مؤقت لكل الملفات — يشتغل بدون إنترنت بعد أول فتحة */
-var CACHE = 'salat-v3';
+var CACHE = 'salat-v4';
 var ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ var ASSETS = [
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
+  './icon-maskable-512.png',
   './icon-180.png',
   './fonts/cairo-arabic.woff2',
   './fonts/cairo-latin.woff2'

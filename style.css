@@ -15,7 +15,8 @@
 }
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;height:100%}
+html{margin:0;padding:0}
+body{margin:0;padding:0;min-height:100%}
 body{
   font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
   background:var(--bg);
@@ -60,7 +61,7 @@ body{
 .hero{
   position:relative;overflow:hidden;
   border:1px solid var(--card-line);border-radius:var(--radius);
-  padding:20px 18px 16px;
+  padding:18px 18px 12px;
   background:linear-gradient(160deg, rgba(31,138,109,.22), rgba(6,24,21,.65) 60%);
   box-shadow:0 18px 40px -24px #000;
   text-align:center;
@@ -74,7 +75,7 @@ body{
   background:linear-gradient(180deg,#ffffff,#cfe3dc);-webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .hero-foot{font-size:16px;color:var(--text);opacity:.9;font-weight:600;margin-top:2px}
-.progress{height:5px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:16px;overflow:hidden}
+.progress{height:5px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:12px;overflow:hidden}
 #progress-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--gold),#8fd6bf);transition:width 1s linear}
 
 /* ---------- قائمة المواقيت ---------- */
@@ -86,7 +87,7 @@ body{
 .times{display:flex;flex-direction:column}
 .row{
   display:flex;align-items:center;justify-content:space-between;
-  padding:13px 16px;border-radius:16px;position:relative;
+  padding:11px 16px;border-radius:16px;position:relative;
 }
 .row + .row::before{
   content:"";position:absolute;top:0;right:16px;left:16px;height:1px;background:rgba(255,255,255,.06);
@@ -102,8 +103,8 @@ body{
 .row.is-next .row-name{color:var(--gold-soft);font-weight:800}
 .row.is-next .row-time{color:#fff}
 
-.note{font-size:12.5px;color:var(--muted);text-align:center;margin:14px 6px 0;line-height:1.7}
-.note.small{font-size:11.5px;opacity:.75;margin-top:8px}
+.note{font-size:12.5px;color:var(--muted);text-align:center;margin:10px 6px 0;line-height:1.65}
+.note.small{font-size:11.5px;opacity:.75;margin-top:6px}
 
 /* ---------- عنوان صفحة ---------- */
 .page-title{font-size:24px;font-weight:800;margin:6px 0 4px}
