@@ -17,3 +17,7 @@
 
 - من صفحة الإصدارات: https://github.com/moustafasherdy2008-crypto/salat/releases
 - الملف: `salat-1.0.apk`
+
+## ملاحظات الأطراف التالتة
+
+- خط Cairo — حقوق النشر 2009 The Cairo Project Authors — رخصة SIL Open Font License 1.1 (https://openfontlicense.org). الملفات في `fonts/`.
